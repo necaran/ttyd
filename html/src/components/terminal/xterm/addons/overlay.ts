@@ -9,11 +9,11 @@ export class OverlayAddon implements ITerminalAddon {
     private overlayTimeout?: number;
 
     constructor() {
-        this.overlayNode = document.createElement('div');
-        this.overlayNode.style.cssText =
+        const n = (this.overlayNode = document.createElement('div'));
+        n.style.cssText =
             'border-radius:8px;font-size:xx-large;opacity:.7;padding:.2em .5em;position:absolute;-webkit-user-select:none;user-select:none;transition:opacity .18s ease-in';
 
-        this.overlayNode.addEventListener(
+        n.addEventListener(
             'mousedown',
             e => {
                 e.preventDefault();
@@ -32,7 +32,10 @@ export class OverlayAddon implements ITerminalAddon {
     @bind
     showOverlay(msg: string, timeout?: number): void {
         const { terminal, overlayNode } = this;
-        if (!terminal.element) return;
+        const { setTimeout } = self,
+            divSize = terminal.element?.getBoundingClientRect(),
+            overlaySize = overlayNode.getBoundingClientRect();
+        if (!divSize) return;
 
         overlayNode.style.color = '#eee';
         overlayNode.style.backgroundColor = '#000';
@@ -40,11 +43,8 @@ export class OverlayAddon implements ITerminalAddon {
         overlayNode.style.opacity = '0.75';
 
         if (!overlayNode.parentNode) {
-            terminal.element.appendChild(overlayNode);
+            terminal.element!.appendChild(overlayNode);
         }
-
-        const divSize = terminal.element.getBoundingClientRect();
-        const overlaySize = overlayNode.getBoundingClientRect();
 
         overlayNode.style.top = (divSize.height - overlaySize.height) / 2 + 'px';
         overlayNode.style.left = (divSize.width - overlaySize.width) / 2 + 'px';
@@ -52,9 +52,9 @@ export class OverlayAddon implements ITerminalAddon {
         if (this.overlayTimeout) clearTimeout(this.overlayTimeout);
         if (!timeout) return;
 
-        this.overlayTimeout = window.setTimeout(() => {
+        this.overlayTimeout = setTimeout(() => {
             overlayNode.style.opacity = '0';
-            this.overlayTimeout = window.setTimeout(() => {
+            this.overlayTimeout = setTimeout(() => {
                 if (overlayNode.parentNode) {
                     overlayNode.parentNode.removeChild(overlayNode);
                 }
