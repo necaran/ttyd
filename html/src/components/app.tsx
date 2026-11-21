@@ -2,68 +2,50 @@ import { h, Component } from 'preact';
 
 import { Terminal } from './terminal';
 
-import type { ITerminalOptions, ITheme } from '@xterm/xterm';
-import type { ClientOptions, FlowControl } from './terminal/xterm';
-
-const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-const path = window.location.pathname.replace(/[/]+$/, '');
-const wsUrl = [protocol, '//', window.location.host, path, '/ws', window.location.search].join('');
-const tokenUrl = [window.location.protocol, '//', window.location.host, path, '/token'].join('');
-const clientOptions = {
-    rendererType: 'canvas',
-    disableLeaveAlert: false,
-    disableResizeOverlay: false,
-    enableZmodem: false,
-    enableTrzsz: false,
-    enableSixel: false,
-    closeOnDisconnect: false,
-    isWindows: false,
-    unicodeVersion: '11',
-} as ClientOptions;
-const termOptions = {
-    allowTransparency: true,
-    fontFamily: '_,monospace',
-    fontSize: 16,
-    lineHeight: 1.125,
-    theme: {
-        foreground: '#d2d2d2',
-        background: '#1110',
-        cursor: '#adadad',
-        black: '#000',
-        red: '#d81e00',
-        green: '#5ea702',
-        yellow: '#cfae00',
-        blue: '#427ab3',
-        magenta: '#89658e',
-        cyan: '#00a7aa',
-        white: '#dbded8',
-        brightBlack: '#686a66',
-        brightRed: '#f54235',
-        brightGreen: '#99e343',
-        brightYellow: '#fdeb61',
-        brightBlue: '#84b0d8',
-        brightMagenta: '#bc94b7',
-        brightCyan: '#37e6e8',
-        brightWhite: '#f1f1f0',
-    } as ITheme,
-    allowProposedApi: true,
-} as ITerminalOptions;
-const flowControl = {
-    limit: 100000,
-    highWater: 10,
-    lowWater: 4,
-} as FlowControl;
-
 export class App extends Component {
     render() {
         return (
             <Terminal
                 id="terminal-container"
-                wsUrl={wsUrl}
-                tokenUrl={tokenUrl}
-                clientOptions={clientOptions}
-                termOptions={termOptions}
-                flowControl={flowControl}
+                wsUrl={'ws'}
+                tokenUrl={'token'}
+                clientOptions={{
+                    rendererType: 'canvas',
+                    disableLeaveAlert: false,
+                    disableResizeOverlay: false,
+                    enableSixel: false,
+                    closeOnDisconnect: false,
+                    unicodeVersion: '11',
+                }}
+                termOptions={{
+                    allowTransparency: true,
+                    fontFamily: '_,monospace',
+                    fontSize: 16,
+                    lineHeight: 1.125,
+                    theme: {
+                        foreground: '#d2d2d2',
+                        background: '#1110',
+                        cursor: '#adadad',
+                        black: '#000',
+                        red: '#d81e00',
+                        green: '#5ea702',
+                        yellow: '#cfae00',
+                        blue: '#427ab3',
+                        magenta: '#89658e',
+                        cyan: '#00a7aa',
+                        white: '#dbded8',
+                        brightBlack: '#686a66',
+                        brightRed: '#f54235',
+                        brightGreen: '#99e343',
+                        brightYellow: '#fdeb61',
+                        brightBlue: '#84b0d8',
+                        brightMagenta: '#bc94b7',
+                        brightCyan: '#37e6e8',
+                        brightWhite: '#f1f1f0',
+                    },
+                    allowProposedApi: true,
+                }}
+                flowControl={{ limit: 100000, highWater: 10, lowWater: 4 }}
             />
         );
     }
