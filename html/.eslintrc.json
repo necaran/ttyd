@@ -7,6 +7,7 @@
         "jsxPragma": "h"
       },
       "rules": {
+        "prefer-const": "off",
         "@typescript-eslint/no-duplicate-enum-values": "off"
       }
     },
