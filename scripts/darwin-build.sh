@@ -7,7 +7,7 @@ BUILD_ROOT="${BUILD_ROOT:-/opt/build}"
 JSON_C_VERSION="${JSON_C_VERSION:-0.19}"
 OPENSSL_VERSION="${OPENSSL_VERSION:-4.0.4}"
 LIBUV_VERSION="${LIBUV_VERSION:-1.53.0}"
-LIBWEBSOCKETS_VERSION="${LIBWEBSOCKETS_VERSION:-5.1.0}"
+LIBWEBSOCKETS_VERSION="${LIBWEBSOCKETS_VERSION:-sai-ded49e2fe}"
 
 build_json-c() {
     echo "=== Building json-c-${JSON_C_VERSION} ..."
@@ -62,7 +62,7 @@ build_libuv() {
 
 build_libwebsockets() {
     echo "=== Building libwebsockets-${LIBWEBSOCKETS_VERSION} ..."
-    curl -fSsLo- "https://github.com/warmcat/libwebsockets/archive/v${LIBWEBSOCKETS_VERSION}.tar.gz" | tar xz -C "${BUILD_DIR}"
+    curl -fSsLo- "https://github.com/warmcat/libwebsockets/archive/${LIBWEBSOCKETS_VERSION}.tar.gz" | tar xz -C "${BUILD_DIR}"
     pushd "${BUILD_DIR}/libwebsockets-${LIBWEBSOCKETS_VERSION}"
         sed -i '' 's/ websockets_shared//g' cmake/libwebsockets-config.cmake.in
         rm -rf build && mkdir -p build && cd build
