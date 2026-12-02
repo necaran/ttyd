@@ -45,12 +45,14 @@ index 204d4962..7d501e58 100644
 ++		add_compile_options(/W3 /WX /wd4142 /wd4267 /wd4996)
 + 	else()
 diff --git a/ports/libwebsockets/portfile.cmake b/ports/libwebsockets/portfile.cmake
-index 8c644890..3232daf1 100644
+index 8c644890..942fceb3 100644
 --- a/ports/libwebsockets/portfile.cmake
 +++ b/ports/libwebsockets/portfile.cmake
-@@ -5 +5 @@ vcpkg_from_github(
+@@ -4,2 +4,2 @@ vcpkg_from_github(
+-    REF "v${VERSION}"
 -    SHA512 77fcb15c325d514fee18193a6509755618ce4232115259377d67f93015490a11642f5974fddd2efebc89496e28a52f0a135b6635c662be1e2c641aaa68397b11
-+    SHA512 5bb4fcbed0e651248fc62a50ae5db345db394a7fd0ce0651ce6a67f8e9aece5c0c71de703354e971851505f82f96c40eda8973129b38d585013bc04c18129e75
++    REF "${VERSION}"
++    SHA512 9e886bb07d6092a8f080e04c4e49b5595be3b5ea973ccfa22ef5057f01f77c06399a6dfb8db2c6697d3bdcb31dedaf7f5522eba675443c14f50c8caba3f6d12f
 @@ -152,2 +152,39 @@ vcpkg_cmake_configure(
 -        -DLWS_WITH_HTTP_STREAM_COMPRESSION=ON # Since zlib is already a dependency
 -        -DLWS_WITH_EXTERNAL_POLL=ON
@@ -94,12 +96,12 @@ index 8c644890..3232daf1 100644
 +-DLWS_WITH_CACHE_NSCOOKIEJAR=0
 +-DLWS_WITH_CACHE_BLOB=0
 diff --git a/ports/libwebsockets/vcpkg.json b/ports/libwebsockets/vcpkg.json
-index 41b1e5c1..d366d939 100644
+index 41b1e5c1..ae9dbed5 100644
 --- a/ports/libwebsockets/vcpkg.json
 +++ b/ports/libwebsockets/vcpkg.json
 @@ -3 +3 @@
 -  "version-semver": "4.5.8",
-+  "version-semver": "5.1.0",
++  "version-string": "sai-ded49e2fe",
 @@ -15 +14,0 @@
 -    "pthreads",
 diff --git a/ports/openssl/portfile.cmake b/ports/openssl/portfile.cmake
